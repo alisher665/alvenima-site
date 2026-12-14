@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALVENIMA — ERP для стройки, торговли и бара</title>
+<meta name="description" content="ALVENIMA — учёт для прораба, магазина и бара: смета, склад, касса, смены, финансы и голосовые команды. 7 дней бесплатно, без ключа. Работает офлайн на Android.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050808'/%3E%3Cpath d='M32 12 52 52H12z' fill='none' stroke='%2300c2ff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 4 29 28H3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 21h11" stroke="currentColor" stroke-width="2.2"/></svg>
+      </span>
+      ALVENIMA
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#modes">Режимы</a>
+      <a href="#features">Возможности</a>
+      <a href="#trial">7 дней</a>
+      <a href="#install">Установка</a>
+      <a href="#activation">Активация</a>
+      <a href="#support">Поддержка</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">Android · офлайн · 7 дней бесплатно</div>
+      <h1>Ваш бизнес.<br><span>Без Excel и тетрадей.</span></h1>
+      <p class="lead">Прораб, магазин и бар в одном приложении: смета, склад, касса, смены и деньги. Первые 7 дней — бесплатно, без ключа. Работает без интернета, данные остаются на телефоне.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/alisher665/alvenima-erp/releases/latest/download/alvenima.apk" rel="noopener">Скачать APK · 7 дней бесплатно</a>
+        <a class="btn btn-ghost" href="#install">Как установить</a>
+      </div>
+      <div class="hero-note">Android 7.0+ · 7 дней бесплатно без ключа · 30 дней офлайн после активации</div>
+    </div>
+
+    <div class="hero-shot" aria-hidden="true">
+      <div class="shot-glow"></div>
+      <div class="phone">
+        <div class="island"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="sb-icons">▮▮▮ ○ ▰</span></div>
+
+          <div class="app-head">
+            <div>
+              <div class="app-greet">Сегодня</div>
+              <div class="app-title">Операции</div>
+            </div>
+            <div class="avatar">А</div>
+          </div>
+
+          <div class="balance-card">
+            <div class="bc-label">Итог кассы</div>
+            <div class="bc-value">32 700 ₽</div>
+            <div class="bc-row"><span>Склад 24 500 ₽</span><span>Продажа 8 200 ₽</span></div>
+          </div>
+
+          <div class="quick">
+            <div><i>📦</i><span>Купил</span></div>
+            <div><i>💰</i><span>Продал</span></div>
+            <div><i>💸</i><span>Оплатил</span></div>
+            <div><i>💵</i><span>Получил</span></div>
+          </div>
+
+          <div class="day-head"><span>📅 Сегодня</span><span>8 оп. ▾</span></div>
+          <div class="row"><i>💰</i><div><b>Продажа</b><em>Чек №1042 · карта</em></div><strong class="g">+1 200 ₽</strong></div>
+          <div class="row"><i>📦</i><div><b>Пиво</b><em>Купил · 24 шт</em></div><strong class="b">−3 600 ₽</strong></div>
+          <div class="row"><i>💸</i><div><b>Зарплата</b><em>Из сейфа</em></div><strong class="r">−5 000 ₽</strong></div>
+
+          <div class="tabbar">
+            <span class="on">◉<i>Операции</i></span>
+            <span>▤<i>Склад</i></span>
+            <span>₽<i>Финансы</i></span>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge fb1"><span>Чек оплачен</span><b>+1 240 ₽</b></div>
+      <div class="float-badge fb2"><span>Смена закрыта</span><b>без расхождений</b></div>
+    </div>
+  </section>
+
+  <section class="trial wrap" id="trial">
+    <div class="trial-card">
+      <div class="trial-copy">
+        <div class="trial-badge">7 дней бесплатно</div>
+        <h2>Попробуйте без ключа</h2>
+        <p>Установите APK, откройте приложение и нажмите «Попробовать 7 дней». Ключ не нужен — доступны все режимы: Прораб, Торговля и Бар.</p>
+        <a class="btn btn-primary" href="https://github.com/alisher665/alvenima-erp/releases/latest/download/alvenima.apk" rel="noopener">Скачать и попробовать</a>
+        <p class="trial-note">Один пробный период на устройство. После 7 дней — ключ активации.</p>
+      </div>
+      <div class="trial-points">
+        <div><b>0 ₽</b><span>первые 7 дней</span></div>
+        <div><b>Без ключа</b><span>активация не нужна</span></div>
+        <div><b>Все режимы</b><span>Прораб, Торговля, Бар</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="modes wrap" id="modes">
+    <h2>Три режима — одно приложение</h2>
+    <p class="section-lead">Режим переключается в настройках. Данные не смешиваются: у каждого режима своя касса, склад и финансы.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="card-ico">🏗</div>
+        <h3>Прораб</h3>
+        <p>Смета и разделы, склад материалов, дневник, напоминания, фотоотчёты и деньги на объект.</p>
+        <ul>
+          <li>Смета с разделами</li>
+          <li>Приход, списание, инвентаризация</li>
+          <li>Отчёты в PDF</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="card-ico">🛒</div>
+        <h3>Торговля</h3>
+        <p>Касса со сканером, справочник товаров с ценами и штрихкодами, чеки, смены и финансы.</p>
+        <ul>
+          <li>Чек и сдача</li>
+          <li>Скидки по каждой позиции</li>
+          <li>Возврат чека</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="card-ico">🍺</div>
+        <h3>Бар / кафе</h3>
+        <p>Открытые столы, отложенные чеки, касса, склад бара и учёт по сменам.</p>
+        <ul>
+          <li>Столы и перенос чека</li>
+          <li>Смена и Z-отчёт</li>
+          <li>Долги поставщикам</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="features wrap" id="features">
+    <div class="feature">
+      <div class="f-ico">🎙</div>
+      <h3>Голосом</h3>
+      <p>«Купил цемент 10 мешков по 350» — приложение само заполнит форму. Распознавание работает офлайн.</p>
+    </div>
+    <div class="feature">
+      <div class="f-ico">📶</div>
+      <h3>Без интернета</h3>
+      <p>Все данные на телефоне. Интернет нужен только для первой активации и облачной копии.</p>
+    </div>
+    <div class="feature">
+      <div class="f-ico">🧾</div>
+      <h3>Чеки и отчёты</h3>
+      <p>PDF чека, отчёт по складу и фотоотчёт. С подписями и реквизитами.</p>
+    </div>
+    <div class="feature">
+      <div class="f-ico">🔐</div>
+      <h3>Лицензия</h3>
+      <p>Сначала 7 дней бесплатно без ключа. Потом ключ активируется один раз, и приложение работает 30 дней плюс 7 дней в запасе.</p>
+    </div>
+    <div class="feature">
+      <div class="f-ico">☁️</div>
+      <h3>Своё облако</h3>
+      <p>Резервные копии в ваш WebDAV-диск. Пароли хранятся только на устройстве.</p>
+    </div>
+    <div class="feature">
+      <div class="f-ico">📱</div>
+      <h3>Телефон, планшет, ПК</h3>
+      <p>Интерфейс подстраивается: колонка по центру, крупные кнопки, тёмная тема.</p>
+    </div>
+  </section>
+
+  <section class="install wrap" id="install">
+    <h2>Установка за три шага</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Скачайте APK</h3>
+        <p>Нажмите «Скачать APK» и дождитесь загрузки файла (около 70 МБ) на телефон.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Разрешите установку</h3>
+        <p>Настройки → Приложения → Установка неизвестных приложений → разрешить для «Файлы».</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Откройте файл</h3>
+        <p>Нажмите на APK в загрузках, установите и откройте приложение. На экране активации выберите «Попробовать 7 дней бесплатно».</p>
+      </div>
+    </div>
+    <p class="install-note">Если раньше стояла версия с другой подписью, Android попросит удалить её. Сделайте резервную копию заранее.</p>
+  </section>
+
+  <section class="activation wrap" id="activation">
+    <div class="activation-card">
+      <div>
+        <h2>Сначала попробуйте</h2>
+        <p>Первые 7 дней ключ не нужен: нажмите «Попробовать 7 дней» на экране активации. Когда период закончится, введите ключ:</p>
+        <div class="key">ALV-XXXXX-XXXXX-XXXXX-XXXXX</div>
+        <p>Ключ выдаётся при покупке. Интернет нужен только для активации — дальше приложение работает офлайн 30 дней и ещё 7 дней в запасе.</p>
+      </div>
+      <div class="activation-points">
+        <div><b>7 дней</b><span>бесплатно без ключа</span></div>
+        <div><b>Один ключ</b><span>на одно устройство</span></div>
+        <div><b>30 дней</b><span>без проверки сети</span></div>
+        <div><b>+7 дней</b><span>запас после истечения</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="support wrap" id="support">
+    <h2>Поддержка</h2>
+    <p class="section-lead">Напишите, что не получается — приложите скриншот и версию Android.</p>
+    <div class="support-grid">
+      <a class="support-card" href="mailto:ALVENIMA-Plus@yandex.ru">
+        <b>Почта</b><span>ALVENIMA-Plus@yandex.ru</span>
+      </a>
+      <a class="support-card" href="https://max.ru/u/f9LHodD0cOK4N1zAqKlYBPO8JBLKT5v101_2i04Wj8DNmM2mLyelh5A5fhQ" rel="noopener">
+        <b>MAX</b><span>Написать в MAX</span>
+      </a>
+      <a class="support-card" href="privacy.html">
+        <b>Документы</b><span>Политика конфиденциальности</span>
+      </a>
+    </div>
+    <p class="support-note">В приложении: Настройки → «Помощь и поддержка» — короткая инструкция под ваш режим.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>© <span id="year">2026</span> ALVENIMA</div>
+    <div><a href="privacy.html">Политика конфиденциальности</a></div>
+  </div>
+</footer>
+
+<script>
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      nav.classList.toggle('open');
+      burger.classList.toggle('active');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        burger.classList.remove('active');
+      });
+    });
+  }
+  var y = document.getElementById('year');
+  if (y) y.textContent = String(new Date().getFullYear());
+</script>
+</body>
+</html>
