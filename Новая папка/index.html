@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALVENIMA — ERP для стройки, торговли и бара</title>
+<meta name="description" content="ALVENIMA — учёт для прораба, магазина и бара: смета, склад, касса, смены, финансы и голосовые команды. 7 дней бесплатно, без ключа. Цена 2 900 ₽ навсегда, первым покупателям 1 990 ₽. Работает офлайн на Android.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050808'/%3E%3Cpath d='M32 12 52 52H12z' fill='none' stroke='%2300c2ff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Real screens */
+.phone-shot{position:absolute;top:9px;left:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:cover;border-radius:44px;z-index:2}
+.shots-row{display:flex;gap:18px;overflow-x:auto;padding:28px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.shots-row figure{flex:0 0 240px;margin:0;scroll-snap-align:start}
+.shots-row img{display:block;width:100%;aspect-ratio:956/1920;object-fit:cover;border-radius:24px;border:1px solid var(--line);background:#0b1114;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.shots-row figcaption{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.35}
+@media (max-width:640px){.shots-row figure{flex-basis:74vw}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 4 29 28H3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 21h11" stroke="currentColor" stroke-width="2.2"/></svg>
+      </span>
+      ALVENIMA
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#modes">Режимы</a>
+      <a href="#features">Возможности</a>
+      <a href="#price">Цена</a>
+      <a href="#trial">7 дней</a>
+      <a href="#install">Установка</a>
+      <a href="#activation">Активация</a>
+      <a href="#support">Поддержка</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">Android · офлайн · 7 дней бесплатно</div>
+      <h1>Ваш бизнес.<br><span>Без Excel и тетрадей.</span></h1>
+      <p class="lead">Прораб, магазин и бар в одном приложении: смета, склад, касса, смены и деньги. Первые 7 дней — бесплатно, без ключа. Работает без интернета, данные остаются на телефоне.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/alisher665/alvenima-erp/releases/latest/download/alvenima.apk" rel="noopener">Скачать APK · 7 дней бесплатно</a>
+        <a class="btn btn-ghost" href="#install">Как установить</a>
+      </div>
+      <div class="hero-note">Android 7.0+ · 7 дней бесплатно без ключа · ключ покупается один раз, навсегда</div>
+    </div>
+
+    <div class="hero-shot" aria-hidden="true">
+      <div class="shot-glow"></div>
+      <div class="phone" style="aspect-ratio:513/1000">
+        <img class="phone-shot" src="images/shot-operations.jpg" alt="Экран приложения ALVENIMA: операции, касса и склад">
+      </div>
+      <div class="float-badge fb1"><span>Чек оплачен</span><b>+1 240 ₽</b></div>
+      <div class="float-badge fb2"><span>Итог кассы</span><b>14 528 ₽</b></div>
+    </div>
+  </section>
+
+  <section class="trial wrap" id="trial">
+    <div class="trial-card">
+      <div class="trial-copy">
+        <div class="trial-badge">7 дней бесплатно</div>
+        <h2>Попробуйте без ключа</h2>
+        <p>Установите APK, откройте приложение и нажмите «Попробовать 7 дней». Ключ не нужен — доступны все режимы: Прораб, Торговля и Бар.</p>
+        <a class="btn btn-primary" href="https://github.com/alisher665/alvenima-erp/releases/latest/download/alvenima.apk" rel="noopener">Скачать и попробовать</a>
+        <p class="trial-note">Один пробный период на устройство. После 7 дней — ключ активации.</p>
+      </div>
+      <div class="trial-points">
+        <div><b>0 ₽</b><span>первые 7 дней</span></div>
+        <div><b>Без ключа</b><span>активация не нужна</span></div>
+        <div><b>Все режимы</b><span>Прораб, Торговля, Бар</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="modes wrap" id="modes">
+    <h2>Три режима — одно приложение</h2>
+    <p class="section-lead">Режим переключается в настройках. Данные не смешиваются: у каждого режима своя касса, склад и финансы.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="card-ico">🏗</div>
+        <h3>Прораб</h3>
+        <p>Смета и разделы, склад материалов, дневник, напоминания, фотоотчёты и деньги на объект.</p>
+        <ul>
+          <li>Смета с разделами</li>
+          <li>Приход, списание, инвентаризация</li>
+          <li>Отчёты в PDF</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="card-ico">🛒</div>
+        <h3>Торговля</h3>
+        <p>Касса со сканером, справочник товаров с ценами и штрихкодами, чеки, смены и финансы.</p>
+        <ul>
+          <li>Чек и сдача</li>
+          <li>Скидки по каждой позиции</li>
+          <li>Возврат чека</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="card-ico">🍺</div>
+        <h3>Бар / кафе</h3>
+        <p>Открытые столы, отложенные чеки, касса, склад бара и учёт по сменам.</p>
+        <ul>
+          <li>Столы и перенос чека</li>
+          <li>Смена и Z-отчёт</li>
+          <li>Долги поставщикам</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="features wrap" id="features">
+    <div class="feature">
+      <div class="f-ico">🎙</div>
+      <h3>Голосом</h3>
+      <p>«Купил цемент 10 мешков по 350» — приложение само заполнит форму. Распознавание работает офлайн.</p>
+    </div>
+    <div class="feature">
+      <div class="f-ico">📶</div>
+      <h3>Без интернета</h3>
+      <p>Все данные на телефоне. Интернет нужен для активации ключа, проверки раз в 30 дней и облачной копии.</p>
+    </div>
+    <div class="feature">
+      <div class="f-ico">🧾</div>
+      <h3>Чеки и отчёты</h3>
+      <p>PDF чека, отчёт по складу и фотоотчёт. С подписями и реквизитами.</p>
+    </div>
+    <div class="feature">
+      <div class="f-ico">🔐</div>
+      <h3>Лицензия</h3>
+      <p>7 дней бесплатно без ключа, потом ключ. Он покупается один раз и действует бессрочно: раз в 30 дней приложение проверяет его через интернет, без сети работает ещё 7 дней.</p>
+    </div>
+    <div class="feature">
+      <div class="f-ico">☁️</div>
+      <h3>Своё облако</h3>
+      <p>Резервные копии в ваш WebDAV-диск. Пароли хранятся только на устройстве.</p>
+    </div>
+    <div class="feature">
+      <div class="f-ico">📱</div>
+      <h3>Телефон, планшет, ПК</h3>
+      <p>Интерфейс подстраивается: колонка по центру, крупные кнопки, тёмная тема.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="screens">
+    <h2>Как это выглядит</h2>
+    <p class="section-lead">Реальные экраны приложения: объект, склад, касса и чек.</p>
+    <div class="shots-row">
+      <figure><img src="images/shot-prorab.jpg" alt="Режим Прораб: объект, смета, деньги и материалы" loading="lazy"><figcaption>Прораб — объект, смета и материалы</figcaption></figure>
+      <figure><img src="images/shot-trade.jpg" alt="Режим Торговля: склад товаров" loading="lazy"><figcaption>Торговля — склад товаров</figcaption></figure>
+      <figure><img src="images/shot-bar.jpg" alt="Режим Бар: касса и новая продажа" loading="lazy"><figcaption>Бар — касса и новая продажа</figcaption></figure>
+      <figure><img src="images/shot-check.jpg" alt="Чек, сформированный в приложении" loading="lazy"><figcaption>Чек — сформирован в приложении</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="activation wrap" id="price">
+    <div class="activation-card">
+      <div>
+        <h2>2 900 ₽ — один раз и навсегда</h2>
+        <p>Один ключ на одно устройство. Все три режима — Прораб, Торговля и Бар — входят в цену. Подписки нет: 2 900 ₽ платится один раз.</p>
+        <p>Ключ бессрочный, но раз в 30 дней приложение проверяет его через интернет. Если сети нет — работает ещё 7 дней, потом попросит проверку. Данные при этом остаются на месте.</p>
+        <a class="btn btn-primary" href="https://max.ru/u/f9LHodD0cOK4N1zAqKlYBPO8JBLKT5v101_2i04Wj8DNmM2mLyelh5A5fhQ" rel="noopener">Купить ключ в MAX</a>
+        <p class="trial-note">Обновления и перенос на новый телефон — бесплатно. Напишите в MAX, оплата по СБП или переводом, ключ пришлю вручную — обычно в течение дня.</p>
+        <p class="trial-note">Первым покупателям — 1 990 ₽ за короткий отзыв после месяца использования.</p>
+      </div>
+      <div class="activation-points">
+        <div><b>2 900 ₽</b><span>один раз, навсегда</span></div>
+        <div><b>1 990 ₽</b><span>первым покупателям, за отзыв</span></div>
+        <div><b>Все режимы</b><span>Прораб, Торговля, Бар</span></div>
+        <div><b>Без подписки</b><span>ежемесячных платежей нет</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="install wrap" id="install">
+    <h2>Установка за три шага</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Скачайте APK</h3>
+        <p>Нажмите «Скачать APK» и дождитесь загрузки файла (около 70 МБ) на телефон.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Разрешите установку</h3>
+        <p>Настройки → Приложения → Установка неизвестных приложений → разрешить для «Файлы».</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Откройте файл</h3>
+        <p>Нажмите на APK в загрузках, установите и откройте приложение. На экране активации выберите «Попробовать 7 дней бесплатно».</p>
+      </div>
+    </div>
+    <p class="install-note">Если раньше стояла версия с другой подписью, Android попросит удалить её. Сделайте резервную копию заранее.</p>
+  </section>
+
+  <section class="activation wrap" id="activation">
+    <div class="activation-card">
+      <div>
+        <h2>Сначала попробуйте</h2>
+        <p>Первые 7 дней ключ не нужен: нажмите «Попробовать 7 дней» на экране активации. Когда период закончится, введите ключ:</p>
+        <div class="key">ALV-XXXXX-XXXXX-XXXXX-XXXXX</div>
+        <p>Ключ покупается один раз и действует бессрочно. Раз в 30 дней приложению нужен интернет, чтобы проверить ключ; если сети нет — оно работает ещё 7 дней, потом попросит проверку. Данные не теряются.</p>
+      </div>
+      <div class="activation-points">
+        <div><b>7 дней</b><span>бесплатно без ключа</span></div>
+        <div><b>Один ключ</b><span>на одно устройство</span></div>
+        <div><b>Навсегда</b><span>ключ действует бессрочно</span></div>
+        <div><b>+7 дней</b><span>запас, если нет сети</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="support wrap" id="support">
+    <h2>Поддержка</h2>
+    <p class="section-lead">Напишите, что не получается — приложите скриншот и версию Android.</p>
+    <div class="support-grid">
+      <a class="support-card" href="mailto:ALVENIMA-Plus@yandex.ru">
+        <b>Почта</b><span>ALVENIMA-Plus@yandex.ru</span>
+      </a>
+      <a class="support-card" href="https://max.ru/u/f9LHodD0cOK4N1zAqKlYBPO8JBLKT5v101_2i04Wj8DNmM2mLyelh5A5fhQ" rel="noopener">
+        <b>MAX</b><span>Написать в MAX</span>
+      </a>
+      <a class="support-card" href="privacy.html">
+        <b>Документы</b><span>Политика конфиденциальности</span>
+      </a>
+    </div>
+    <p class="support-note">В приложении: Настройки → «Помощь и поддержка» — короткая инструкция под ваш режим.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>© <span id="year">2026</span> ALVENIMA</div>
+    <div><a href="privacy.html">Политика конфиденциальности</a></div>
+  </div>
+</footer>
+
+<script>
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      nav.classList.toggle('open');
+      burger.classList.toggle('active');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        burger.classList.remove('active');
+      });
+    });
+  }
+  var y = document.getElementById('year');
+  if (y) y.textContent = String(new Date().getFullYear());
+</script>
+</body>
+</html>
