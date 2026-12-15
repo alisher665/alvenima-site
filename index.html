@@ -25,7 +25,10 @@
 .rev-text{white-space:pre-line;line-height:1.55}
 .rev-form{display:grid;gap:12px;max-width:620px;border:1px solid var(--line,#1b2a32);border-radius:16px;padding:18px;background:rgba(255,255,255,.02)}
 .rev-form label{display:grid;gap:6px;font-size:13px;color:var(--muted,#8ea0aa)}
-.rev-form input,.rev-form textarea{width:100%;box-sizing:border-box;background:#0b1114;border:1px solid var(--line,#1b2a32);border-radius:10px;color:#e9f2f6;padding:12px 14px;font:inherit}
+.rev-form input,.rev-form textarea{width:100%;box-sizing:border-box;background-color:#0b1114 !important;border:1px solid var(--line,#1b2a32);border-radius:10px;color:#f2f8fb !important;-webkit-text-fill-color:#f2f8fb;caret-color:#00c2ff;padding:12px 14px;font:inherit;font-size:16px;line-height:1.4}
+.rev-form input::placeholder,.rev-form textarea::placeholder{color:#7e97a3;opacity:1;-webkit-text-fill-color:#7e97a3}
+.rev-form input:focus,.rev-form textarea:focus{outline:none;border-color:#00c2ff}
+.rev-form input:-webkit-autofill,.rev-form textarea:-webkit-autofill{-webkit-text-fill-color:#f2f8fb !important;-webkit-box-shadow:0 0 0 1000px #0b1114 inset !important;box-shadow:0 0 0 1000px #0b1114 inset !important;caret-color:#00c2ff}
 .rev-form textarea{min-height:110px;resize:vertical}
 .rev-form label.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .rev-msg{font-size:14px;min-height:20px}
