@@ -15,6 +15,22 @@
 .shots-row img{display:block;width:100%;aspect-ratio:956/1920;object-fit:cover;border-radius:24px;border:1px solid var(--line);background:#0b1114;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .shots-row figcaption{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.35}
 @media (max-width:640px){.shots-row figure{flex-basis:74vw}}
+
+/* Reviews */
+.rev-list{display:grid;gap:14px;margin:18px 0 26px}
+.rev-empty{margin:0;color:var(--muted,#8ea0aa);font-size:15px}
+.rev-card{border:1px solid var(--line,#1b2a32);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.02)}
+.rev-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted,#8ea0aa);margin-bottom:8px}
+.rev-name{color:#e9f2f6;font-weight:600}
+.rev-text{white-space:pre-line;line-height:1.55}
+.rev-form{display:grid;gap:12px;max-width:620px;border:1px solid var(--line,#1b2a32);border-radius:16px;padding:18px;background:rgba(255,255,255,.02)}
+.rev-form label{display:grid;gap:6px;font-size:13px;color:var(--muted,#8ea0aa)}
+.rev-form input,.rev-form textarea{width:100%;box-sizing:border-box;background:#0b1114;border:1px solid var(--line,#1b2a32);border-radius:10px;color:#e9f2f6;padding:12px 14px;font:inherit}
+.rev-form textarea{min-height:110px;resize:vertical}
+.rev-form label.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rev-msg{font-size:14px;min-height:20px}
+.rev-msg.ok{color:#5fe08a}
+.rev-msg.err{color:#ff7b7b}
 </style>
 </head>
 <body>
@@ -34,6 +50,7 @@
       <a href="#trial">7 дней</a>
       <a href="#install">Установка</a>
       <a href="#activation">Активация</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#support">Поддержка</a>
     </nav>
     <button class="burger" id="burger" aria-label="Меню">
@@ -222,6 +239,33 @@
     </div>
   </section>
 
+
+  <section class="wrap" id="reviews">
+    <h2>Отзывы</h2>
+    <p class="section-lead">Пишите как есть: что удобно, чего не хватает. Отзыв появится на сайте после проверки.</p>
+
+    <div class="rev-list" id="rev-list" aria-live="polite">
+      <p class="rev-empty">Загружаем отзывы…</p>
+    </div>
+
+    <form class="rev-form" id="review-form" novalidate>
+      <label>
+        Имя
+        <input type="text" name="name" id="rev-name" maxlength="40" required autocomplete="name" placeholder="Как к вам обращаться">
+      </label>
+      <label>
+        Отзыв
+        <textarea name="text" id="rev-text" maxlength="1200" required placeholder="Минимум 10 символов"></textarea>
+      </label>
+      <label class="hp" aria-hidden="true">
+        Сайт
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </label>
+      <button class="btn btn-primary" type="submit" id="rev-send">Отправить отзыв</button>
+      <div class="rev-msg" id="rev-msg" role="status"></div>
+    </form>
+  </section>
+
   <section class="support wrap" id="support">
     <h2>Поддержка</h2>
     <p class="section-lead">Напишите, что не получается — приложите скриншот и версию Android.</p>
@@ -265,6 +309,110 @@
   }
   var y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());
+</script>
+
+<script>
+(function () {
+  var API = 'https://reviews.alvenima.ru';
+  var form = document.getElementById('review-form');
+  if (!form) return;
+  var listEl = document.getElementById('rev-list');
+  var msgEl = document.getElementById('rev-msg');
+  var btn = document.getElementById('rev-send');
+  var nameEl = document.getElementById('rev-name');
+  var textEl = document.getElementById('rev-text');
+  var trapEl = form.querySelector('input[name="website"]');
+
+  function render(items) {
+    listEl.innerHTML = '';
+    if (!items || !items.length) {
+      var empty = document.createElement('p');
+      empty.className = 'rev-empty';
+      empty.textContent = 'Отзывов пока нет — станьте первым.';
+      listEl.appendChild(empty);
+      return;
+    }
+    items.forEach(function (r) {
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var nm = document.createElement('span');
+      nm.className = 'rev-name';
+      nm.textContent = r.name || 'Без имени';
+      var dt = document.createElement('span');
+      var d = new Date(r.date || 0);
+      dt.textContent = d.getTime() ? d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      head.appendChild(nm);
+      head.appendChild(dt);
+      var body = document.createElement('div');
+      body.className = 'rev-text';
+      body.textContent = r.text || '';
+      card.appendChild(head);
+      card.appendChild(body);
+      listEl.appendChild(card);
+    });
+  }
+
+  function setMsg(text, ok) {
+    msgEl.textContent = text;
+    msgEl.className = 'rev-msg ' + (ok ? 'ok' : 'err');
+  }
+
+  function loadReviews() {
+    fetch(API + '/reviews')
+      .then(function (r) { return r.json(); })
+      .then(function (data) { render(data && data.reviews); })
+      .catch(function () {
+        listEl.innerHTML = '';
+        var p = document.createElement('p');
+        p.className = 'rev-empty';
+        p.textContent = 'Отзывы не загрузились. Обновите страницу чуть позже.';
+        listEl.appendChild(p);
+      });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = nameEl.value.trim();
+    var text = textEl.value.trim();
+    if (name.length < 2) { setMsg('Укажите имя — хотя бы 2 символа.', false); nameEl.focus(); return; }
+    if (text.length < 10) { setMsg('Напишите чуть подробнее — минимум 10 символов.', false); textEl.focus(); return; }
+
+    btn.disabled = true;
+    setMsg('Отправляем…', true);
+
+    fetch(API + '/reviews', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        text: text,
+        website: trapEl ? trapEl.value : '',
+        ts: Date.now() - 5000
+      })
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: r.ok, data: data };
+        });
+      })
+      .then(function (res) {
+        if (res.ok && res.data.ok) {
+          form.reset();
+          setMsg(res.data.message || 'Спасибо! Отзыв появится после проверки.', true);
+        } else {
+          setMsg((res.data && res.data.error) || 'Не получилось отправить. Попробуйте ещё раз.', false);
+        }
+      })
+      .catch(function () {
+        setMsg('Нет связи с сервером отзывов. Проверьте интернет и попробуйте ещё раз.', false);
+      })
+      .then(function () { btn.disabled = false; });
+  });
+
+  loadReviews();
+})();
 </script>
 </body>
 </html>
