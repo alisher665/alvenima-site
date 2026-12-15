@@ -4,9 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALVENIMA — ERP для стройки, торговли и бара</title>
-<meta name="description" content="ALVENIMA — учёт для прораба, магазина и бара: смета, склад, касса, смены, финансы и голосовые команды. 7 дней бесплатно, без ключа. Работает офлайн на Android.">
+<meta name="description" content="ALVENIMA — учёт для прораба, магазина и бара: смета, склад, касса, смены, финансы и голосовые команды. 7 дней бесплатно, без ключа. Цена 2 900 ₽ навсегда, первым покупателям 1 990 ₽. Работает офлайн на Android.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050808'/%3E%3Cpath d='M32 12 52 52H12z' fill='none' stroke='%2300c2ff' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<style>
+/* Real screens */
+.phone-shot{position:absolute;top:9px;left:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:cover;border-radius:44px;z-index:2}
+.shots-row{display:flex;gap:18px;overflow-x:auto;padding:28px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.shots-row figure{flex:0 0 240px;margin:0;scroll-snap-align:start}
+.shots-row img{display:block;width:100%;aspect-ratio:956/1920;object-fit:cover;border-radius:24px;border:1px solid var(--line);background:#0b1114;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.shots-row figcaption{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.35}
+@media (max-width:640px){.shots-row figure{flex-basis:74vw}}
+</style>
 </head>
 <body>
 
@@ -21,6 +30,7 @@
     <nav class="nav" id="nav">
       <a href="#modes">Режимы</a>
       <a href="#features">Возможности</a>
+      <a href="#price">Цена</a>
       <a href="#trial">7 дней</a>
       <a href="#install">Установка</a>
       <a href="#activation">Активация</a>
@@ -43,51 +53,16 @@
         <a class="btn btn-primary" href="https://github.com/alisher665/alvenima-erp/releases/latest/download/alvenima.apk" rel="noopener">Скачать APK · 7 дней бесплатно</a>
         <a class="btn btn-ghost" href="#install">Как установить</a>
       </div>
-      <div class="hero-note">Android 7.0+ · 7 дней бесплатно без ключа · 30 дней офлайн после активации</div>
+      <div class="hero-note">Android 7.0+ · 7 дней бесплатно без ключа · ключ покупается один раз, навсегда</div>
     </div>
 
     <div class="hero-shot" aria-hidden="true">
       <div class="shot-glow"></div>
-      <div class="phone">
-        <div class="island"></div>
-        <div class="screen">
-          <div class="statusbar"><span>9:41</span><span class="sb-icons">▮▮▮ ○ ▰</span></div>
-
-          <div class="app-head">
-            <div>
-              <div class="app-greet">Сегодня</div>
-              <div class="app-title">Операции</div>
-            </div>
-            <div class="avatar">А</div>
-          </div>
-
-          <div class="balance-card">
-            <div class="bc-label">Итог кассы</div>
-            <div class="bc-value">32 700 ₽</div>
-            <div class="bc-row"><span>Склад 24 500 ₽</span><span>Продажа 8 200 ₽</span></div>
-          </div>
-
-          <div class="quick">
-            <div><i>📦</i><span>Купил</span></div>
-            <div><i>💰</i><span>Продал</span></div>
-            <div><i>💸</i><span>Оплатил</span></div>
-            <div><i>💵</i><span>Получил</span></div>
-          </div>
-
-          <div class="day-head"><span>📅 Сегодня</span><span>8 оп. ▾</span></div>
-          <div class="row"><i>💰</i><div><b>Продажа</b><em>Чек №1042 · карта</em></div><strong class="g">+1 200 ₽</strong></div>
-          <div class="row"><i>📦</i><div><b>Пиво</b><em>Купил · 24 шт</em></div><strong class="b">−3 600 ₽</strong></div>
-          <div class="row"><i>💸</i><div><b>Зарплата</b><em>Из сейфа</em></div><strong class="r">−5 000 ₽</strong></div>
-
-          <div class="tabbar">
-            <span class="on">◉<i>Операции</i></span>
-            <span>▤<i>Склад</i></span>
-            <span>₽<i>Финансы</i></span>
-          </div>
-        </div>
+      <div class="phone" style="aspect-ratio:513/1000">
+        <img class="phone-shot" src="images/shot-operations.jpg" alt="Экран приложения ALVENIMA: операции, касса и склад">
       </div>
       <div class="float-badge fb1"><span>Чек оплачен</span><b>+1 240 ₽</b></div>
-      <div class="float-badge fb2"><span>Смена закрыта</span><b>без расхождений</b></div>
+      <div class="float-badge fb2"><span>Итог кассы</span><b>14 528 ₽</b></div>
     </div>
   </section>
 
@@ -154,7 +129,7 @@
     <div class="feature">
       <div class="f-ico">📶</div>
       <h3>Без интернета</h3>
-      <p>Все данные на телефоне. Интернет нужен только для первой активации и облачной копии.</p>
+      <p>Все данные на телефоне. Интернет нужен для активации ключа, проверки раз в 30 дней и облачной копии.</p>
     </div>
     <div class="feature">
       <div class="f-ico">🧾</div>
@@ -164,7 +139,7 @@
     <div class="feature">
       <div class="f-ico">🔐</div>
       <h3>Лицензия</h3>
-      <p>Сначала 7 дней бесплатно без ключа. Потом ключ активируется один раз, и приложение работает 30 дней плюс 7 дней в запасе.</p>
+      <p>7 дней бесплатно без ключа, потом ключ. Он покупается один раз и действует бессрочно: раз в 30 дней приложение проверяет его через интернет, без сети работает ещё 7 дней.</p>
     </div>
     <div class="feature">
       <div class="f-ico">☁️</div>
@@ -175,6 +150,36 @@
       <div class="f-ico">📱</div>
       <h3>Телефон, планшет, ПК</h3>
       <p>Интерфейс подстраивается: колонка по центру, крупные кнопки, тёмная тема.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="screens">
+    <h2>Как это выглядит</h2>
+    <p class="section-lead">Реальные экраны приложения: объект, склад, касса и чек.</p>
+    <div class="shots-row">
+      <figure><img src="images/shot-prorab.jpg" alt="Режим Прораб: объект, смета, деньги и материалы" loading="lazy"><figcaption>Прораб — объект, смета и материалы</figcaption></figure>
+      <figure><img src="images/shot-trade.jpg" alt="Режим Торговля: склад товаров" loading="lazy"><figcaption>Торговля — склад товаров</figcaption></figure>
+      <figure><img src="images/shot-bar.jpg" alt="Режим Бар: касса и новая продажа" loading="lazy"><figcaption>Бар — касса и новая продажа</figcaption></figure>
+      <figure><img src="images/shot-check.jpg" alt="Чек, сформированный в приложении" loading="lazy"><figcaption>Чек — сформирован в приложении</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="activation wrap" id="price">
+    <div class="activation-card">
+      <div>
+        <h2>2 900 ₽ — один раз и навсегда</h2>
+        <p>Один ключ на одно устройство. Все три режима — Прораб, Торговля и Бар — входят в цену. Подписки нет: 2 900 ₽ платится один раз.</p>
+        <p>Ключ бессрочный, но раз в 30 дней приложение проверяет его через интернет. Если сети нет — работает ещё 7 дней, потом попросит проверку. Данные при этом остаются на месте.</p>
+        <a class="btn btn-primary" href="https://max.ru/u/f9LHodD0cOK4N1zAqKlYBPO8JBLKT5v101_2i04Wj8DNmM2mLyelh5A5fhQ" rel="noopener">Купить ключ в MAX</a>
+        <p class="trial-note">Обновления и перенос на новый телефон — бесплатно. Напишите в MAX, оплата по СБП или переводом, ключ пришлю вручную — обычно в течение дня.</p>
+        <p class="trial-note">Первым покупателям — 1 990 ₽ за короткий отзыв после месяца использования.</p>
+      </div>
+      <div class="activation-points">
+        <div><b>2 900 ₽</b><span>один раз, навсегда</span></div>
+        <div><b>1 990 ₽</b><span>первым покупателям, за отзыв</span></div>
+        <div><b>Все режимы</b><span>Прораб, Торговля, Бар</span></div>
+        <div><b>Без подписки</b><span>ежемесячных платежей нет</span></div>
+      </div>
     </div>
   </section>
 
@@ -206,13 +211,13 @@
         <h2>Сначала попробуйте</h2>
         <p>Первые 7 дней ключ не нужен: нажмите «Попробовать 7 дней» на экране активации. Когда период закончится, введите ключ:</p>
         <div class="key">ALV-XXXXX-XXXXX-XXXXX-XXXXX</div>
-        <p>Ключ выдаётся при покупке. Интернет нужен только для активации — дальше приложение работает офлайн 30 дней и ещё 7 дней в запасе.</p>
+        <p>Ключ покупается один раз и действует бессрочно. Раз в 30 дней приложению нужен интернет, чтобы проверить ключ; если сети нет — оно работает ещё 7 дней, потом попросит проверку. Данные не теряются.</p>
       </div>
       <div class="activation-points">
         <div><b>7 дней</b><span>бесплатно без ключа</span></div>
         <div><b>Один ключ</b><span>на одно устройство</span></div>
-        <div><b>30 дней</b><span>без проверки сети</span></div>
-        <div><b>+7 дней</b><span>запас после истечения</span></div>
+        <div><b>Навсегда</b><span>ключ действует бессрочно</span></div>
+        <div><b>+7 дней</b><span>запас, если нет сети</span></div>
       </div>
     </div>
   </section>
