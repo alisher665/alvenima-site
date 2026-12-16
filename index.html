@@ -66,7 +66,7 @@
       <h1>Ваш бизнес.<br><span>Без Excel и тетрадей.</span></h1>
       <p class="lead">Прораб, магазин и бар в одном приложении: смета, склад, касса, смены и деньги. Первые 7 дней — бесплатно, без ключа. Работает без интернета, данные остаются на телефоне.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://alvenima-download.alvenima.workers.dev/alvenima.apk" rel="noopener">Скачать APK · 7 дней бесплатно</a>
+        <a class="btn btn-primary" href="/download/alvenima.apk" rel="noopener">Скачать APK · 7 дней бесплатно</a>
         <a class="btn btn-ghost" href="#install">Как установить</a>
       </div>
       <div class="hero-note">Android 7.0+ · 7 дней бесплатно без ключа · ключ покупается один раз, навсегда</div>
@@ -88,7 +88,7 @@
         <div class="trial-badge">7 дней бесплатно</div>
         <h2>Попробуйте без ключа</h2>
         <p>Установите APK, откройте приложение и нажмите «Попробовать 7 дней». Ключ не нужен — доступны все режимы: Прораб, Торговля и Бар.</p>
-        <a class="btn btn-primary" href="https://alvenima-download.alvenima.workers.dev/alvenima.apk" rel="noopener">Скачать и попробовать</a>
+        <a class="btn btn-primary" href="/download/alvenima.apk" rel="noopener">Скачать и попробовать</a>
         <p class="trial-note">Один пробный период на устройство. После 7 дней — ключ активации.</p>
       </div>
       <div class="trial-points">
@@ -297,7 +297,7 @@
   var elFill = document.getElementById('dl-fill');
   if (!toast) return;
 
-  var busy = false, hideTimer = null;
+  var busy = false, hideTimer = null, ctrl = null, watchdog = null, lastData = 0, finished = false;
 
   function mb(bytes) { return (bytes / 1048576).toFixed(1).replace('.', ',') + ' МБ'; }
   function setBar(pct, indet) {
@@ -317,6 +317,28 @@
     }, ms);
   }
 
+  function stopWatch() {
+    if (watchdog) { clearInterval(watchdog); watchdog = null; }
+  }
+
+  // Если поток перестал приходить (сеть/воркер/вкладка уснула) — уходим
+  // на обычное скачивание браузером: оно продолжается в фоне и умеет докачиваться.
+  function startWatch() {
+    stopWatch();
+    lastData = Date.now();
+    watchdog = setInterval(function () {
+      if (busy && !finished && Date.now() - lastData > 12000 && ctrl) {
+        try { ctrl.abort(); } catch (e) {}
+      }
+    }, 2000);
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && busy && !finished && ctrl) {
+      try { ctrl.abort(); } catch (e) {}
+    }
+  });
+
   function saveBlob(blob) {
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -332,36 +354,41 @@
   }
 
   function fallback(url) {
+    busy = false;
+    finished = true;
+    stopWatch();
     elTitle.textContent = 'Загрузка началась';
     elSub.textContent = 'Смотрите раздел «Загрузки» в браузере';
     setBar(0, true);
     show();
     hideLater(12000);
-    busy = false;
     window.location.href = url;
   }
 
   async function download(url) {
     if (busy) return;
     busy = true;
+    finished = false;
+    ctrl = new AbortController();
     elTitle.textContent = 'Загрузка ALVENIMA…';
     elSub.textContent = 'Подключение…';
     setBar(0, false);
     show();
+    startWatch();
 
     try {
-      var res = await fetch(url, { mode: 'cors', cache: 'no-store' });
+      var res = await fetch(url, { mode: 'cors', cache: 'no-store', signal: ctrl.signal });
       if (!res.ok) throw new Error('HTTP ' + res.status);
 
       var total = parseInt(res.headers.get('X-Total-Size') || res.headers.get('Content-Length') || '0', 10) || 0;
 
       if (!res.body || !res.body.getReader) {
-        // Браузер не умеет читать поток — забираем целиком
-        elTitle.textContent = 'Загрузка ALVENIMA…';
         elSub.textContent = total ? '0% · от ' + mb(total) : 'Загрузка…';
         setBar(0, true);
         saveBlob(await res.blob());
-        done();
+        finished = true;
+        stopWatch();
+        busy = false;
         return;
       }
 
@@ -370,6 +397,7 @@
       while (true) {
         var part = await reader.read();
         if (part.done) break;
+        lastData = Date.now();
         chunks.push(part.value);
         received += part.value.length;
 
@@ -387,6 +415,10 @@
         }
       }
 
+      finished = true;
+      stopWatch();
+      busy = false;
+
       var blob = new Blob(chunks, { type: 'application/vnd.android.package-archive' });
       if (total) {
         setBar(100, false);
@@ -395,21 +427,17 @@
       elTitle.textContent = 'Готово — файл сохранён';
       elSub.textContent = 'alvenima.apk · ' + mb(received);
       saveBlob(blob);
-      done(4000);
+      hideLater(4000);
     } catch (e) {
+      if (finished) return;
       fallback(url);
     }
-  }
-
-  function done(hideMs) {
-    busy = false;
-    if (hideMs) hideLater(hideMs);
   }
 
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href*="alvenima.apk"]') : null;
     if (!a) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // открытие в новой вкладке — как обычно
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // новая вкладка — как обычно
     e.preventDefault();
     download(a.href);
   });
