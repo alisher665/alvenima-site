@@ -297,9 +297,15 @@
   var elFill = document.getElementById('dl-fill');
   if (!toast) return;
 
-  var busy = false, hideTimer = null, ctrl = null, watchdog = null, lastData = 0, finished = false;
+  var CHUNK = 8 * 1024 * 1024;  // 8 МБ за один запрос
+  var IDLE = 15000;             // 15 с без данных — считаем, что связь оборвалась
+  var MAX_RETRY = 5;            // сколько раз пробуем продолжить с того же места
+
+  var busy = false, finished = false, hideTimer = null, ctrl = null, idleTimer = null;
 
   function mb(bytes) { return (bytes / 1048576).toFixed(1).replace('.', ',') + ' МБ'; }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
   function setBar(pct, indet) {
     if (indet) { toast.classList.add('indet'); return; }
     toast.classList.remove('indet');
@@ -316,28 +322,13 @@
       setTimeout(function () { toast.classList.remove('indet'); }, 300);
     }, ms);
   }
-
-  function stopWatch() {
-    if (watchdog) { clearInterval(watchdog); watchdog = null; }
+  function armIdle() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+    }, IDLE);
   }
-
-  // Если поток перестал приходить (сеть/воркер/вкладка уснула) — уходим
-  // на обычное скачивание браузером: оно продолжается в фоне и умеет докачиваться.
-  function startWatch() {
-    stopWatch();
-    lastData = Date.now();
-    watchdog = setInterval(function () {
-      if (busy && !finished && Date.now() - lastData > 12000 && ctrl) {
-        try { ctrl.abort(); } catch (e) {}
-      }
-    }, 2000);
-  }
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden && busy && !finished && ctrl) {
-      try { ctrl.abort(); } catch (e) {}
-    }
-  });
+  function disarmIdle() { clearTimeout(idleTimer); }
 
   function saveBlob(blob) {
     var url = URL.createObjectURL(blob);
@@ -353,84 +344,107 @@
     }, 60000);
   }
 
-  function fallback(url) {
-    busy = false;
-    finished = true;
-    stopWatch();
-    elTitle.textContent = 'Загрузка началась';
-    elSub.textContent = 'Смотрите раздел «Загрузки» в браузере';
-    setBar(0, true);
-    show();
-    hideLater(12000);
-    window.location.href = url;
+  function update(received, total) {
+    if (total) {
+      var pct = received / total * 100;
+      setBar(pct, false);
+      elSub.textContent = Math.min(100, Math.floor(pct)) + '% · ' + mb(received) + ' из ' + mb(total);
+    } else {
+      setBar(0, true);
+      elSub.textContent = mb(received);
+    }
   }
 
   async function download(url) {
     if (busy) return;
     busy = true;
     finished = false;
-    ctrl = new AbortController();
+
+    var received = 0, total = 0, retries = 0;
+    var parts = [];    // уже скачанные куски (Blob)
+    var pending = [];  // байты текущего ответа
+
+    function flush() {
+      if (pending.length) { parts.push(new Blob(pending)); pending = []; }
+    }
+
     elTitle.textContent = 'Загрузка ALVENIMA…';
     elSub.textContent = 'Подключение…';
     setBar(0, false);
     show();
-    startWatch();
 
     try {
-      var res = await fetch(url, { mode: 'cors', cache: 'no-store', signal: ctrl.signal });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      while (!total || received < total) {
+        ctrl = new AbortController();
+        armIdle();
+        try {
+          var remaining = total ? total - received : CHUNK;
+          var end = received + Math.min(CHUNK, remaining) - 1;
 
-      var total = parseInt(res.headers.get('X-Total-Size') || res.headers.get('Content-Length') || '0', 10) || 0;
+          var res = await fetch(url, {
+            cache: 'no-store',
+            headers: { 'Range': 'bytes=' + received + '-' + end },
+            signal: ctrl.signal
+          });
 
-      if (!res.body || !res.body.getReader) {
-        elSub.textContent = total ? '0% · от ' + mb(total) : 'Загрузка…';
-        setBar(0, true);
-        saveBlob(await res.blob());
-        finished = true;
-        stopWatch();
-        busy = false;
-        return;
-      }
-
-      var reader = res.body.getReader();
-      var chunks = [], received = 0, last = 0;
-      while (true) {
-        var part = await reader.read();
-        if (part.done) break;
-        lastData = Date.now();
-        chunks.push(part.value);
-        received += part.value.length;
-
-        var now = Date.now();
-        if (now - last > 90) {
-          last = now;
-          if (total) {
-            var pct = received / total * 100;
-            setBar(pct, false);
-            elSub.textContent = Math.min(100, Math.floor(pct)) + '% · ' + mb(received) + ' из ' + mb(total);
+          if (res.status === 200) {
+            // сервер не понял Range и отдаёт файл с начала
+            if (received > 0) { received = 0; parts = []; pending = []; }
+            total = parseInt(res.headers.get('Content-Length') || '0', 10) || 0;
+          } else if (res.status === 206) {
+            var cr = res.headers.get('Content-Range') || '';
+            var m = /\/(\d+)/.exec(cr);
+            if (m) total = parseInt(m[1], 10);
           } else {
-            setBar(0, true);
-            elSub.textContent = mb(received);
+            throw new Error('HTTP ' + res.status);
           }
+
+          if (res.body && res.body.getReader) {
+            var reader = res.body.getReader();
+            while (true) {
+              armIdle();
+              var part = await reader.read();
+              if (part.done) break;
+              pending.push(part.value);
+              received += part.value.length;
+              update(received, total);
+            }
+          } else {
+            var b = await res.blob();
+            pending.push(b);
+            received += b.size;
+            update(received, total);
+          }
+
+          flush();
+          retries = 0;
+        } catch (e) {
+          flush();
+          retries++;
+          disarmIdle();
+          if (retries > MAX_RETRY) throw e;
+          elSub.textContent = 'Связь прервалась — продолжаем с ' + mb(received);
+          await sleep(1200);
         }
       }
 
+      disarmIdle();
       finished = true;
-      stopWatch();
-      busy = false;
-
-      var blob = new Blob(chunks, { type: 'application/vnd.android.package-archive' });
-      if (total) {
-        setBar(100, false);
-        elSub.textContent = '100% · ' + mb(received);
-      }
+      var blob = new Blob(parts, { type: 'application/vnd.android.package-archive' });
       elTitle.textContent = 'Готово — файл сохранён';
       elSub.textContent = 'alvenima.apk · ' + mb(received);
+      setBar(100, false);
       saveBlob(blob);
+      busy = false;
       hideLater(4000);
     } catch (e) {
-      if (finished) return;
-      fallback(url);
+      disarmIdle();
+      busy = false;
+      elTitle.textContent = 'Не удалось докачать файл';
+      elSub.textContent = 'Проверьте интернет и нажмите «Скачать APK» ещё раз';
+      setBar(0, true);
+      show();
+      hideLater(9000);
     }
   }
 
