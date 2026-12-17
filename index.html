@@ -261,6 +261,7 @@
     <p class="section-lead">Что пишут те, кто уже пользуется ALVENIMA. Отзыв появится на сайте после проверки.</p>
 
     <div id="reviews-list" class="reviews-grid"><p class="reviews-empty">Загружаем отзывы…</p></div>
+    <button type="button" id="reviews-more" class="btn btn-ghost" style="margin-top:18px;display:none;cursor:pointer">Показать ещё</button>
 
     <form id="review-form" class="review-form" novalidate>
       <input type="text" id="rv-name" placeholder="Имя" maxlength="40" autocomplete="name">
@@ -526,14 +527,36 @@
     list.appendChild(p);
   }
 
+  var ALL = [], SHOWN = 0, STEP = 6;
+  var moreBtn = document.getElementById('reviews-more');
+
+  function renderMore() {
+    if (!ALL.length) return;
+    if (SHOWN === 0) list.innerHTML = '';
+    var next = ALL.slice(SHOWN, SHOWN + STEP);
+    next.forEach(function (r) { list.appendChild(card(r)); });
+    SHOWN += next.length;
+    if (moreBtn) {
+      var left = ALL.length - SHOWN;
+      moreBtn.style.display = left > 0 ? 'inline-block' : 'none';
+      moreBtn.textContent = 'Показать ещё (' + left + ')';
+    }
+  }
+
+  if (moreBtn) moreBtn.addEventListener('click', renderMore);
+
   function load() {
     fetch(API + '/reviews', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
-        var items = (data && data.reviews) || [];
-        if (!items.length) { empty('Пока отзывов нет — станьте первым.'); return; }
-        list.innerHTML = '';
-        items.forEach(function (r) { list.appendChild(card(r)); });
+        ALL = (data && data.reviews) || [];
+        SHOWN = 0;
+        if (!ALL.length) {
+          empty('Пока отзывов нет — станьте первым.');
+          if (moreBtn) moreBtn.style.display = 'none';
+          return;
+        }
+        renderMore();
       })
       .catch(function () { empty('Отзывы сейчас недоступны.'); });
   }
