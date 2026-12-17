@@ -31,6 +31,23 @@
 .dl-toast.indet .dl-toast-fill{width:35%;animation:dl-slide 1.15s linear infinite;transition:none}
 @keyframes dl-slide{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
 @media (prefers-reduced-motion:reduce){.dl-toast{transition:none}.dl-toast.indet .dl-toast-fill{animation:none;width:100%}}
+
+/* Отзывы */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.review-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.review-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+.review-name{font-weight:700;color:#fff;font-size:15px}
+.review-date{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.review-text{color:var(--text);font-size:15px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.reviews-empty{color:var(--muted);font-size:15px;margin-top:8px}
+.review-form{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:grid;gap:12px;max-width:640px}
+.review-form input[type="text"],.review-form textarea{width:100%;background:#0e171c;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;font:inherit;outline:none}
+.review-form input[type="text"]:focus,.review-form textarea:focus{border-color:var(--accent)}
+.review-form textarea{resize:vertical;min-height:110px}
+.review-form .btn{justify-self:start;cursor:pointer}
+.review-status{margin:0;font-size:14px;color:var(--muted);min-height:20px}
+.review-status.err{color:var(--red)}
+.review-status.ok{color:var(--green)}
 </style>
 </head>
 <body>
@@ -50,6 +67,7 @@
       <a href="#trial">7 дней</a>
       <a href="#install">Установка</a>
       <a href="#activation">Активация</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#support">Поддержка</a>
     </nav>
     <button class="burger" id="burger" aria-label="Меню">
@@ -236,6 +254,21 @@
         <div><b>+7 дней</b><span>запас, если нет сети</span></div>
       </div>
     </div>
+  </section>
+
+  <section class="wrap" id="reviews">
+    <h2>Отзывы</h2>
+    <p class="section-lead">Что пишут те, кто уже пользуется ALVENIMA. Отзыв появится на сайте после проверки.</p>
+
+    <div id="reviews-list" class="reviews-grid"><p class="reviews-empty">Загружаем отзывы…</p></div>
+
+    <form id="review-form" class="review-form" novalidate>
+      <input type="text" id="rv-name" placeholder="Имя" maxlength="40" autocomplete="name">
+      <textarea id="rv-text" rows="4" placeholder="Ваш отзыв" maxlength="1200"></textarea>
+      <input type="text" id="rv-site" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+      <p class="review-status" id="rv-status"></p>
+    </form>
   </section>
 
   <section class="support wrap" id="support">
@@ -455,6 +488,91 @@
     e.preventDefault();
     download(a.href);
   });
+})();
+</script>
+<script>
+(function () {
+  var list = document.getElementById('reviews-list');
+  var form = document.getElementById('review-form');
+  var nameEl = document.getElementById('rv-name');
+  var textEl = document.getElementById('rv-text');
+  var siteEl = document.getElementById('rv-site');
+  var statusEl = document.getElementById('rv-status');
+  if (!list) return;
+
+  var API = 'https://reviews.alvenima.ru';
+  var PAGE_TS = Date.now();
+
+  function fmt(ts) {
+    try {
+      return new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { return ''; }
+  }
+
+  function card(r) {
+    var el = document.createElement('article'); el.className = 'review-card';
+    var head = document.createElement('div'); head.className = 'review-head';
+    var n = document.createElement('div'); n.className = 'review-name'; n.textContent = r.name || 'Без имени';
+    var d = document.createElement('div'); d.className = 'review-date'; d.textContent = fmt(r.date || r.createdAt || 0);
+    head.appendChild(n); head.appendChild(d);
+    var t = document.createElement('div'); t.className = 'review-text'; t.textContent = r.text || '';
+    el.appendChild(head); el.appendChild(t);
+    return el;
+  }
+
+  function empty(msg) {
+    list.innerHTML = '';
+    var p = document.createElement('p'); p.className = 'reviews-empty'; p.textContent = msg;
+    list.appendChild(p);
+  }
+
+  function load() {
+    fetch(API + '/reviews', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        var items = (data && data.reviews) || [];
+        if (!items.length) { empty('Пока отзывов нет — станьте первым.'); return; }
+        list.innerHTML = '';
+        items.forEach(function (r) { list.appendChild(card(r)); });
+      })
+      .catch(function () { empty('Отзывы сейчас недоступны.'); });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = nameEl.value.trim();
+      var text = textEl.value.trim();
+      if (name.length < 2) { statusEl.textContent = 'Укажите имя'; statusEl.className = 'review-status err'; return; }
+      if (text.length < 10) { statusEl.textContent = 'Напишите чуть подробнее'; statusEl.className = 'review-status err'; return; }
+
+      statusEl.textContent = 'Отправляем…';
+      statusEl.className = 'review-status';
+
+      fetch(API + '/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, text: text, website: siteEl.value, ts: PAGE_TS })
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (res.ok && res.j && res.j.ok) {
+            statusEl.textContent = res.j.message || 'Спасибо! Отзыв появится после проверки.';
+            statusEl.className = 'review-status ok';
+            nameEl.value = ''; textEl.value = '';
+          } else {
+            statusEl.textContent = (res.j && res.j.error) || 'Не получилось отправить. Попробуйте ещё раз.';
+            statusEl.className = 'review-status err';
+          }
+        })
+        .catch(function () {
+          statusEl.textContent = 'Нет связи с сервером. Попробуйте позже.';
+          statusEl.className = 'review-status err';
+        });
+    });
+  }
+
+  load();
 })();
 </script>
 </body>
